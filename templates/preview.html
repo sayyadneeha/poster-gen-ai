@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Generated Poster</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Your Poster Is Ready!</h1>
+
+        <img
+            src="{{ url_for('static', filename='generated_posters/' + filename) }}"
+            alt="Generated poster"
+            class="poster"
+        >
+
+        <a class="download" href="{{ url_for('download', filename=filename) }}">
+            Download Poster
+        </a>
+
+        <a class="back" href="/">Create Another Poster</a>
+    </div>
+
+</body>
+</html>

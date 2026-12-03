@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Poster History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>My Poster History</h1>
+
+    <a href="/">Home</a> |
+    <a href="/logout">Logout</a>
+
+    <div class="poster-grid">
+
+        {% for poster in posters %}
+
+        <div class="poster-card">
+
+            <h2>{{ poster.title }}</h2>
+
+            <p>{{ poster.description }}</p>
+
+            <img
+                src="{{ url_for('static', filename='generated_posters/' + poster.filename) }}"
+                class="poster"
+                alt="Generated poster"
+            >
+
+            <br>
+
+            <a href="{{ url_for('download', filename=poster.filename) }}">
+                Download Poster
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <p>No posters generated yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

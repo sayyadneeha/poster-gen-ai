@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Poster Generator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #171738, #483d8b, #a06cd5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #483d8b;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            background: #f7f5ff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #483d8b, #a06cd5);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #888;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Poster Generator</h1>
+
+        <p class="subtitle">
+            Create beautiful posters using your ideas!
+        </p>
+
+        <form action="{{ url_for('generate') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <label>Poster Title</label>
+            <input
+                type="text"
+                name="title"
+                placeholder="Enter your poster title"
+                required
+            >
+
+            <label>Description</label>
+            <textarea
+                name="description"
+                placeholder="Enter your poster description"
+            ></textarea>
+
+            <label>AI Prompt</label>
+            <textarea
+                name="prompt"
+                placeholder="Describe how you want your poster to look"
+            ></textarea>
+
+            <label>Upload an Image (Optional)</label>
+            <input
+                type="file"
+                name="picture"
+                accept="image/*"
+            >
+
+            <button type="submit">
+                Generate Poster
+            </button>
+
+        </form>
+
+        <p class="footer">
+            Designed with AI Poster Generator
+        </p>
+
+    </div>
+
+</body>
+</html>
