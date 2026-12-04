@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Gallery - Poster Gen AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px 15px;
+            min-height: 100vh;
+        }
+        h1 { text-align: center; }
+        .nav { text-align: center; margin-bottom: 25px; }
+        .nav a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            background: #ff4b91;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        .grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .card {
+            background: #ffffff18;
+            border-radius: 14px;
+            padding: 15px;
+            width: 260px;
+        }
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .card h3 { margin: 12px 0 6px; }
+        .card p { margin: 0; color: #ddd; font-size: 14px; }
+        .error { color: #ffaaaa; text-align: center; }
+        .empty { text-align: center; color: #ccc; }
+    </style>
+</head>
+<body>
+    <h1>My Posters</h1>
+
+    <div class="nav">
+        <a href="/">Create new</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="error">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if posters %}
+        <div class="grid">
+            {% for p in posters %}
+                <div class="card">
+                    {% if p.image_file %}
+                        <img src="{{ url_for('static', filename='posters/' ~ p.image_file) }}" alt="{{ p.title }}">
+                    {% endif %}
+                    <h3>{{ p.title }}</h3>
+                    <p>{{ p.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty">Inka posters levu. "Create new" nokki poster generate cheyyi.</p>
+    {% endif %}
+</body>
+</html>

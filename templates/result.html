@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Poster - Poster Gen AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 30px 15px;
+            min-height: 100vh;
+        }
+        img {
+            max-width: 100%;
+            width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+        .buttons { margin-top: 25px; }
+        a.btn {
+            display: inline-block;
+            padding: 12px 22px;
+            margin: 6px;
+            background: #ff4b91;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        .error { color: #ffaaaa; }
+    </style>
+</head>
+<body>
+    <h1>Your Poster is Ready!</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="error">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if image_file %}
+        <img src="{{ url_for('static', filename='posters/' ~ image_file) }}" alt="{{ title }}">
+        <p>
+            <a href="{{ url_for('static', filename='posters/' ~ image_file) }}" download>Download poster</a>
+        </p>
+    {% endif %}
+
+    <div class="buttons">
+        <a class="btn" href="/">Create another</a>
+        <a class="btn" href="/gallery">My gallery</a>
+        <a class="btn" href="/logout">Logout</a>
+    </div>
+</body>
+</html>

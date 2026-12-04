@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Poster Gen AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: #ffffff18;
+            padding: 35px;
+            border-radius: 20px;
+            width: 320px;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            box-sizing: border-box;
+            border: none;
+            border-radius: 8px;
+        }
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #ff4b91;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        a { color: #ff9ccc; }
+        .error { color: #ffaaaa; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Welcome Back!</h1>
+        <p>Login to Poster Gen AI</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="email" name="email"
+                   placeholder="Enter Email" required>
+
+            <input type="password" name="password"
+                   placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>New user? <a href="{{ url_for('register') }}">Register here</a></p>
+    </div>
+</body>
+</html>
